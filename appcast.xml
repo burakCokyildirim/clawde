@@ -3,12 +3,12 @@
     <channel>
         <title>Clawde</title>
         <item>
-            <title>2.0.9</title>
-            <pubDate>Tue, 03 Nov 2026 12:44:50 +0000</pubDate>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>2.0.9</sparkle:shortVersionString>
+            <title>2.0.10</title>
+            <pubDate>Fri, 11 Dec 2026 14:56:10 +0000</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>2.0.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/burakCokyildirim/clawde/releases/download/v2.0.9/Clawde-2.0.9.zip" length="3168051" type="application/octet-stream" sparkle:edSignature="xvZdEppXbOORXxhlOsj4/vVAf5K2XaKcPxCqAxae5WtCho3ZkCv55BAxM+6LHhn6Ebv3f7kd4yCOBZpQ3hcGBA=="/>
+            <enclosure url="https://github.com/burakCokyildirim/clawde/releases/download/v2.0.10/Clawde-2.0.10.zip" length="3171742" type="application/octet-stream" sparkle:edSignature="H8LzHG3IV1JCdrNSOfcpo0xVNCveYdjJ29YAGBhqkQuPZiti7hjqCQPJ/F7wsK2Wl5mKYMl5FSxkV9OxzVXsBQ=="/>
         </item>
     </channel>
 </rss>
