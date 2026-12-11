@@ -13,6 +13,9 @@ struct ClaudeDesktopSession: Equatable {
     let isArchived: Bool
     /// The name the app lists the session under, or `nil` before it has one.
     let title: String?
+    /// Another session started this one, and the app lists it nested under that
+    /// one. A fork the user made of their own is not counted: they follow it.
+    var isNested: Bool = false
 }
 
 /// A desktop session as it was last seen running, and the transcript it writes to.
@@ -94,6 +97,12 @@ struct ClaudeDesktopSessionStore {
     }
 
     /// The desktop app's record for the session the hook reports as `cliSessionId`.
+    /// Whether another session started this one; `false` when the app keeps no
+    /// record of it.
+    func isNested(_ cliSessionId: String) -> Bool {
+        byCLISessionId[cliSessionId]?.isNested ?? false
+    }
+
     func session(forCLISession cliSessionId: String) -> ClaudeDesktopSession? {
         byCLISessionId[cliSessionId]
     }
@@ -546,7 +555,15 @@ struct ClaudeDesktopSessionStore {
             isArchived: json["isArchived"] as? Bool ?? false,
             title: (json["title"] as? String)
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-                .flatMap { $0.isEmpty ? nil : $0 }
+                .flatMap { $0.isEmpty ? nil : $0 },
+            isNested: isNested(spawnedFrom: json["spawnedFrom"] as? [String: Any])
         ))
+    }
+
+    /// `spawnedFrom` names the session that started this one; a fork the user
+    /// made themselves carries `userFork`.
+    static func isNested(spawnedFrom: [String: Any]?) -> Bool {
+        guard let spawnedFrom, spawnedFrom["sessionId"] is String else { return false }
+        return spawnedFrom["userFork"] as? Bool != true
     }
 }

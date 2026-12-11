@@ -35,6 +35,12 @@ enum PetPresenter {
         return busy + idle.prefix(busy.isEmpty ? maxIdleListedAlone : maxIdleListedBesideBusy)
     }
 
+    /// The sessions the pet keeps up with: all of them, or only those no other
+    /// session started, for someone who lets an orchestrating session run its own.
+    static func followed(_ sessions: [ClaudeSession], followsNested: Bool) -> [ClaudeSession] {
+        followsNested ? sessions : sessions.filter { $0.isNested != true }
+    }
+
     static let maxIdleListedBesideBusy = 1
     static let maxIdleListedAlone = 3
 

@@ -141,6 +141,10 @@ struct ClaudeSession: Identifiable, Codable, Equatable {
     /// IDE owns, which the user reaches through the app instead. Optional so data
     /// written before it still decodes.
     var remoteSessionId: String? = nil
+    /// Another session started this one and steers it: the Claude desktop app
+    /// lists it nested under that one. Optional so data written before it still
+    /// decodes.
+    var isNested: Bool? = nil
 
     /// Use sessionId as the SwiftUI identity (stable, unlike PIDs).
     var id: String { sessionId }

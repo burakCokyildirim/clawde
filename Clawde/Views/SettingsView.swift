@@ -26,6 +26,8 @@ struct SettingsView: View {
     private var petBubbleMode: PetBubbleMode = .hover
     @AppStorage(PetSettings.Keys.emptyBehavior, store: AppGroup.defaults)
     private var petEmptyBehavior: PetEmptyBehavior = .rest
+    @AppStorage(PetSettings.Keys.followsNestedSessions, store: AppGroup.defaults)
+    private var petFollowsNestedSessions = true
 
     var body: some View {
         Form {
@@ -93,6 +95,9 @@ struct SettingsView: View {
                             Text(behavior.label).tag(behavior)
                         }
                     }
+
+                    Toggle("Follow Nested Sessions", isOn: $petFollowsNestedSessions)
+                        .help("Sessions another session started, listed under it in the Claude desktop app. Turn off to leave them to the session that runs them.")
                 }
             } header: {
                 Text("Desktop Pet")

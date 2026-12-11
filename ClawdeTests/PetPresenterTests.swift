@@ -12,7 +12,8 @@ struct PetPresenterTests {
         id: String,
         state: SessionState,
         secondsAgo: TimeInterval = 0,
-        isUnread: Bool? = nil
+        isUnread: Bool? = nil,
+        isNested: Bool? = nil
     ) -> ClaudeSession {
         ClaudeSession(
             sessionId: id,
@@ -28,8 +29,23 @@ struct PetPresenterTests {
             activity: "",
             sessionName: nil,
             profileName: nil,
-            isUnread: isUnread
+            isUnread: isUnread,
+            isNested: isNested
         )
+    }
+
+    /// With nested sessions not followed, the pet keeps up with the session that
+    /// started them and not with them, however loudly they ask.
+    @Test func nestedSessionsAreLeftToTheirOrchestrator() {
+        let orchestrator = session(id: "orchestrator", state: .idle)
+        let child = session(id: "child", state: .waiting, isNested: true)
+        let older = session(id: "older", state: .active)
+        let all = [orchestrator, child, older]
+
+        #expect(PetPresenter.followed(all, followsNested: true).map(\.id) == ["orchestrator", "child", "older"])
+        let followed = PetPresenter.followed(all, followsNested: false)
+        #expect(followed.map(\.id) == ["orchestrator", "older"])
+        #expect(PetPresenter.resolve(from: followed)?.id == "older")
     }
 
     /// A session blocked on the user outranks one that merely has something to

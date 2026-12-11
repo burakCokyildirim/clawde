@@ -92,6 +92,9 @@ nonisolated struct PetSettings: Equatable {
     var bubbleMode: PetBubbleMode
     var emptyBehavior: PetEmptyBehavior
     var character: PetCharacterID
+    /// Whether the pet acts out and lists sessions another session started, or
+    /// leaves them to the one that started them.
+    var followsNestedSessions: Bool
 
     enum Keys {
         static let enabled = "petEnabled"
@@ -100,6 +103,7 @@ nonisolated struct PetSettings: Equatable {
         static let emptyBehavior = "petEmptyBehavior"
         static let character = "petCharacter"
         static let position = "petPosition"
+        static let followsNestedSessions = "petFollowsNestedSessions"
     }
 
     /// The pet is a new, always-visible piece of UI in someone else's menu bar
@@ -109,7 +113,8 @@ nonisolated struct PetSettings: Equatable {
         size: .default,
         bubbleMode: .hover,
         emptyBehavior: .rest,
-        character: .claudie
+        character: .claudie,
+        followsNestedSessions: true
     )
 
     static func load(from defaults: UserDefaults? = AppGroup.defaults) -> PetSettings {
@@ -119,13 +124,19 @@ nonisolated struct PetSettings: Equatable {
             size: (defaults.object(forKey: Keys.size) as? Int).map(PetSize.init) ?? .default,
             bubbleMode: value(defaults.string(forKey: Keys.bubbleMode), default: .hover),
             emptyBehavior: value(defaults.string(forKey: Keys.emptyBehavior), default: .rest),
-            character: value(defaults.string(forKey: Keys.character), default: .claudie)
+            character: value(defaults.string(forKey: Keys.character), default: .claudie),
+            followsNestedSessions: defaults.object(forKey: Keys.followsNestedSessions) as? Bool ?? true
         )
     }
 
     /// Used by the pet's own "Hide Pet" menu item, which has no view to bind to.
     static func setEnabled(_ enabled: Bool, in defaults: UserDefaults? = AppGroup.defaults) {
         defaults?.set(enabled, forKey: Keys.enabled)
+    }
+
+    /// Used by the pet's own menu, which has no view to bind to.
+    static func setFollowsNestedSessions(_ follows: Bool, in defaults: UserDefaults? = AppGroup.defaults) {
+        defaults?.set(follows, forKey: Keys.followsNestedSessions)
     }
 
     // MARK: - Position

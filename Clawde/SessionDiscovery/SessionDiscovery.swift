@@ -259,7 +259,8 @@ struct SessionDiscovery {
             sessionName: sessionName,
             profileName: profileName,
             isUnread: isUnread,
-            remoteSessionId: remoteSessionId
+            remoteSessionId: remoteSessionId,
+            isNested: desktopSessions.isNested(record.sessionId)
         )
     }
 

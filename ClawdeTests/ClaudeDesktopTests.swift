@@ -130,6 +130,18 @@ struct ClaudeDesktopTests {
 
     // MARK: - Records
 
+    /// A session another one started is nested under it; a fork the user made
+    /// of their own is not, and neither is one nothing started.
+    @Test func aSessionStartedByAnotherIsNested() {
+        #expect(ClaudeDesktopSessionStore.isNested(spawnedFrom: [
+            "sessionId": "local_parent", "taskId": "task_1", "sideSession": true,
+        ]))
+        #expect(!ClaudeDesktopSessionStore.isNested(spawnedFrom: [
+            "sessionId": "local_parent", "userFork": true, "btw": true,
+        ]))
+        #expect(!ClaudeDesktopSessionStore.isNested(spawnedFrom: nil))
+    }
+
     @Test func findsTheDesktopRecordForAHookSession() throws {
         let root = try makeSessionsRoot([
             Record(desktopId: "local_1111-aaaa", cliId: "cli-one"),

@@ -27,4 +27,16 @@ struct PetSettingsTests {
         defaults?.set(40, forKey: PetSettings.Keys.size)
         #expect(PetSettings.load(from: defaults).size == PetSize(PetSize.range.upperBound))
     }
+
+    /// Nested sessions are followed until the user says otherwise, from Settings
+    /// or the pet's own menu.
+    @Test func nestedSessionsAreFollowedUnlessTurnedOff() {
+        let suite = "PetSettingsTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)
+        defer { defaults?.removePersistentDomain(forName: suite) }
+
+        #expect(PetSettings.load(from: defaults).followsNestedSessions)
+        PetSettings.setFollowsNestedSessions(false, in: defaults)
+        #expect(!PetSettings.load(from: defaults).followsNestedSessions)
+    }
 }

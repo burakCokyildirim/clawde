@@ -261,6 +261,7 @@ final class PetWindowController: NSObject {
     /// Called from the status item's existing one-second tick rather than a timer
     /// of its own, so an enabled pet adds no polling to the app.
     func apply(sessions: [ClaudeSession]) {
+        let sessions = PetPresenter.followed(sessions, followsNested: settings.followsNestedSessions)
         syncHitPanel()
         let resolved = PetPresenter.resolve(from: sessions)
         let mood = PetMood(state: resolved?.state, isUnread: resolved?.isUnread == true)
@@ -797,6 +798,10 @@ final class PetWindowController: NSObject {
         menu.addItem(menuItem("Show Session List", #selector(showSessionList)))
         menu.addItem(menuItem("Reset Position", #selector(resetPosition)))
         menu.addItem(.separator())
+        let nested = menuItem("Follow Nested Sessions", #selector(toggleNestedSessions))
+        nested.state = settings.followsNestedSessions ? .on : .off
+        menu.addItem(nested)
+        menu.addItem(.separator())
         menu.addItem(menuItem("Hide Pet", #selector(hidePet)))
         menu.addItem(menuItem("Settings\u{2026}", #selector(showSettings)))
         menu.addItem(.separator())
@@ -827,6 +832,11 @@ final class PetWindowController: NSObject {
 
     @objc private func hidePet() {
         DispatchQueue.main.async { [weak self] in self?.onHide() }
+    }
+
+    /// Saved for the status item's next tick to pick up, like every setting.
+    @objc private func toggleNestedSessions() {
+        PetSettings.setFollowsNestedSessions(!settings.followsNestedSessions)
     }
 
     @objc private func quitApp() {
